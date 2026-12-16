@@ -21,4 +21,25 @@ class LRUCache:
         node.next =self.head.next
         self.head.next.prev=node
         self.head.next=node 
-        
+    def get(self,key):
+        if key not in self.cache:
+            return -1
+        node = self.cache[key]
+        self._remove(node)
+        self._add_to_front(node)
+        return node.value
+    def  put(self, key ,value):
+        if key in self.cache:
+            node = self.cache[key]
+            node.value=value
+            self._remove(node)
+            self._add_to_front(node)
+            return
+        node = Node(key,value)
+        self.cache[key]=node
+        self._add_to_front(node)
+        if len(self.cache)>self.capacity:
+            lru = self.tail.prev
+            del self.cache[lru.key]
+    def __len__(self):
+        return len(self.cache)
