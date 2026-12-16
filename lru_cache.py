@@ -11,6 +11,7 @@ class LRUCache:
         self.capacity=capacity
         self.cache={}
         self.head=Node(0,0)
+        self.tail=Node(0,0)
         self.head.next=self.tail
         self.tail.prev=self.head
     def _remove(self, node):
@@ -40,6 +41,7 @@ class LRUCache:
         self._add_to_front(node)
         if len(self.cache)>self.capacity:
             lru = self.tail.prev
+            self._remove(lru)
             del self.cache[lru.key]
     def __len__(self):
         return len(self.cache)
